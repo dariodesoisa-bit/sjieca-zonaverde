@@ -27,7 +27,8 @@
       <a href="#galeria">Galeria</a>
       <a href="#direccao">Direcção</a>
       <a href="#comissoes">Comissões</a>
-      <a href="#contribuicoes">Contribuições</a>
+      <a href="#secretaria">Secretaria</a>
+      <a href="#tesouraria">Tesouraria</a>
       <a href="#contacto">Fale connosco</a>
     </nav>
   </div>
@@ -86,7 +87,7 @@
       <div class="cartao">
         <span class="mini">Próxima actividade</span>
         <h3>Juntos Somos Juventude</h3>
-        <p>Confraternização ao ar livre. Data e local em breve. <a href="#actividades">Ver o cartaz</a>.</p>
+        <p>Confraternização ao ar livre, a 6 de Fevereiro, no Quintal da Avó. <a href="#actividades">Ver o calendário</a>.</p>
       </div>
     </div>
 
@@ -152,7 +153,7 @@
     </div>
     <div class="grelha g2" style="margin-bottom:32px;align-items:center">
       <figure class="cartao" style="margin:0">
-        <span class="mini">Próxima actividade · Em breve</span>
+        <span class="mini">Próxima actividade · 6 de Fevereiro</span>
         <img src="assets/cartaz-juntos-somos-juventude.jpg" alt="Cartaz da confraternização Juntos Somos Juventude, com a juventude no Miradouro da Lua e o Salmo 133:1" style="border-radius:10px;margin:12px 0" loading="lazy">
         <a class="btn sec peq" href="assets/cartaz-juntos-somos-juventude.jpg" download="cartaz-juntos-somos-juventude.jpg">Descarregar cartaz</a>
       </figure>
@@ -160,7 +161,7 @@
         <span class="etiqueta">1.ª actividade do mandato</span>
         <h2>Juntos Somos Juventude</h2>
         <p>Uma confraternização ao ar livre para nos aproximarmos uns dos outros, com o tema "Mais perto de Deus, mais unidos entre nós".</p>
-        <p>A data, o local e a contribuição de cada um vão ser anunciados aqui e no grupo da juventude.</p>
+        <p><strong>Quando:</strong> 6 de Fevereiro de 2027.<br><strong>Onde:</strong> Quintal da Avó.<br><strong>Programa:</strong> convívio e o teatro "Super União".<br><strong>Contribuição:</strong> jovens 3.000 Kz, adolescentes 1.500 Kz.</p><p>A hora vai ser anunciada aqui e no grupo da juventude.</p>
       </div>
     </div>
     <div class="grelha g3">
@@ -169,9 +170,14 @@
       <div class="cartao"><span class="mini">Domingos · 08h00</span><h3>Aulas das crianças e adolescentes</h3><p>Durante o culto, com professores escalados.</p></div>
       <div class="cartao"><span class="mini">Durante o mês</span><h3>De Volta à Comunhão</h3><p>Visitas aos jovens que se afastaram, para ouvir e convidar, sem cobrança nem julgamento.</p></div>
       <div class="cartao"><span class="mini">Sextas-feiras à noite</span><h3>Chamadas com Propósito</h3><p>As conversas de sexta à noite no grupo do WhatsApp estão de volta. <a href="#estudo">Ver o cartaz</a>.</p></div>
-      <div class="cartao"><span class="mini">Todos os sábados</span><h3>Entrega da quota</h3><p>Junto da Tesouraria. <a href="#contribuicoes">Como contribuir</a>.</p></div>
+      <div class="cartao"><span class="mini">Todos os sábados</span><h3>Entrega da quota</h3><p>Junto da Tesouraria. <a href="#tesouraria">Como contribuir</a>.</p></div>
     </div>
-    <div class="bloco aviso" style="max-width:760px">O calendário de actividades do mandato vai ser publicado aqui depois de aprovado pela catequista.</div>
+    <div class="bloco" id="calendario">
+      <span class="etiqueta">Calendário · 1.º semestre de 2027</span>
+      <h2>O que vem aí</h2>
+      <p style="color:var(--texto-2);max-width:760px">As actividades já decididas pela Direcção. O calendário completo de Janeiro a Junho vai ser publicado depois de aprovado pela catequista.</p>
+      <ol class="calendario" id="cal-lista"></ol>
+    </div>
     <div class="bloco grelha g3">
       <div class="cartao"><span class="mini">0 a 12 anos</span><h3>Crianças</h3><p>Aulas durante o culto, acompanhadas por professoras e professores.</p></div>
       <div class="cartao"><span class="mini">13 a 17 anos</span><h3>Adolescentes</h3><p>Ensino próprio da idade e actividades próprias, sob a coordenação do Vice-Director.</p></div>
@@ -295,7 +301,7 @@
     <div class="cabecalho-pag">
       <span class="etiqueta">Comissões de trabalho</span>
       <h1>As comissões e quem faz parte</h1>
-      <p>Lista provisória de Novembro de 2026. Cada comissão apresenta o seu plano de trabalho ao Corpo Directivo.</p>
+      <p>Comissões aprovadas pela Direcção em Novembro de 2026. Cada comissão apresenta o seu plano de trabalho ao Corpo Directivo.</p>
     </div>
     <div class="grelha g2" id="c-lista"></div>
     <p style="margin-top:24px;color:var(--texto-2)">Queres servir numa comissão? <a href="#contacto">Fala com a Direcção</a>.</p>
@@ -303,31 +309,65 @@
 </section>
 
 <!-- CONTRIBUIÇÕES E FINANÇAS -->
-<section class="pagina" id="contribuicoes" aria-label="Contribuições e finanças">
+<section class="pagina" id="tesouraria" aria-label="Tesouraria">
   <div class="wrap">
     <div class="cabecalho-pag">
-      <span class="etiqueta">Contribuições e finanças</span>
-      <h1>Como contribuir e para onde vai</h1>
-      <p>A Sociedade de Jovens sustenta-se com as ofertas e as quotas dos seus membros. Cada contribuição ajuda a realizar as actividades da juventude e das crianças.</p>
+      <span class="etiqueta">Tesouraria</span>
+      <h1>Contribuições e contas da juventude</h1>
+      <p>A Sociedade de Jovens sustenta-se com as ofertas e as quotas dos seus membros. Aqui a Tesouraria publica, mês a mês, quanto entrou e quanto saiu. Nunca publicamos o que cada pessoa deu.</p>
     </div>
-    <div class="grelha g2">
+    <div class="grelha g3" id="t-resumo">
+      <div class="cartao"><span class="mini">Total de entradas</span><p class="valor" id="t-entradas">—</p></div>
+      <div class="cartao"><span class="mini">Total de saídas</span><p class="valor" id="t-saidas">—</p></div>
+      <div class="cartao"><span class="mini">Saldo</span><p class="valor" id="t-saldo">—</p></div>
+    </div>
+    <div class="bloco">
+      <h2>Relatório mensal</h2>
+      <p class="estado-folha" id="t-estado">A carregar o relatório da Tesouraria…</p>
+      <div class="tabela-caixa">
+        <table class="contas" id="t-tabela" hidden>
+          <thead><tr><th>Mês</th><th>Entradas</th><th>Saídas</th><th>Saldo do mês</th><th>Nota</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="bloco grelha g2">
       <div class="cartao"><span class="mini">Quota</span><p class="valor">250 Kz</p><p>Entregue aos sábados, à Tesouraria.</p></div>
       <div class="cartao"><span class="mini">Como pagar</span><p>Em mão, aos sábados, à Tesoureira Cristina Victoria ou à Vice-Tesoureira Carina Rodrigues, que registam e passam recibo.</p><p>Ofertas para actividades específicas também são registadas pela Tesouraria.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="pagina" id="secretaria" aria-label="Secretaria">
+  <div class="wrap">
+    <div class="cabecalho-pag">
+      <span class="etiqueta">Secretaria</span>
+      <h1>Comunicados e registos da Direcção</h1>
+      <p>A Secretaria regista as reuniões da Direcção e publica aqui os comunicados, os avisos e os relatórios para toda a juventude.</p>
+    </div>
+    <div class="grelha g2">
+      <div class="cartao pessoa-linha"><img src="direccao/flora-segunda.jpg" alt="Flora Segunda" loading="lazy"><div><span class="mini">Secretária</span><h3>Flora Segunda</h3></div></div>
+      <div class="cartao pessoa-linha"><img src="direccao/abilio-catumbela.jpg" alt="Abílio Catumbela" loading="lazy"><div><span class="mini">Vice-Secretário</span><h3>Abílio Catumbela</h3></div></div>
+    </div>
     <div class="bloco">
-      <h2>Prestação de contas</h2>
-      <p style="color:var(--texto-2);max-width:760px">A Tesouraria presta contas todos os trimestres ao Corpo Directivo. Aqui publicamos só os totais aprovados, nunca as contribuições de cada pessoa.</p>
-      <div class="tabela-caixa">
-        <table class="contas">
-          <thead><tr><th>Trimestre</th><th>Receitas</th><th>Despesas</th><th>Saldo</th><th>Estado</th></tr></thead>
-          <tbody>
-            <tr><td>1.º trimestre 2027</td><td>—</td><td>—</td><td>—</td><td>Por publicar</td></tr>
-            <tr><td>2.º trimestre 2027</td><td>—</td><td>—</td><td>—</td><td>Por publicar</td></tr>
-            <tr><td>3.º trimestre 2027</td><td>—</td><td>—</td><td>—</td><td>Por publicar</td></tr>
-            <tr><td>4.º trimestre 2027</td><td>—</td><td>—</td><td>—</td><td>Por publicar</td></tr>
-          </tbody>
+      <h2>A juventude em números</h2>
+      <p class="estado-folha" id="n-estado">A carregar os dados da Secretaria…</p>
+      <div class="grelha g3" id="n-registo" hidden>
+        <div class="cartao"><span class="mini">Jovens registados</span><p class="valor" id="n-jov">—</p></div>
+        <div class="cartao"><span class="mini">Adolescentes registados</span><p class="valor" id="n-ado">—</p></div>
+        <div class="cartao"><span class="mini">Crianças registadas</span><p class="valor" id="n-cri">—</p></div>
+      </div>
+      <div class="tabela-caixa" style="margin-top:20px">
+        <table class="contas" id="n-tabela" hidden>
+          <thead><tr><th>Data</th><th>Actividade</th><th>Jovens</th><th>Adolescentes</th><th>Crianças</th><th>Total</th></tr></thead>
+          <tbody></tbody>
         </table>
       </div>
+    </div>
+    <div class="bloco">
+      <h2>Publicações</h2>
+      <p class="estado-folha" id="s-estado">A carregar as publicações da Secretaria…</p>
+      <div class="publicacoes" id="s-lista"></div>
     </div>
   </div>
 </section>

@@ -251,5 +251,83 @@
     marcar(0); reiniciar();
   })();
 
+
+  /* Calendário */
+  (function () {
+    var ol = $("cal-lista"); if (!ol || !D.calendario) return;
+    D.calendario.forEach(function (a) {
+      var li = el("li", { "class": "cal-item" + (a.quando.indexOf("confirmar") > -1 ? " por-confirmar" : "") });
+      li.innerHTML = '<span class="cal-quando">' + esc(a.quando) + '</span><div><h3>' + esc(a.nome) + '</h3>' +
+        (a.detalhe ? '<p>' + esc(a.detalhe) + '</p>' : '') + (a.valor ? '<p class="cal-valor">' + esc(a.valor) + '</p>' : '') + '</div>';
+      ol.appendChild(li);
+    });
+  })();
+
+  /* Folha Google: Tesouraria e Secretaria */
+  function lerFolha(aba, cb) {
+    if (!D.folhaGoogle) { cb(null); return; }
+    var url = "https://docs.google.com/spreadsheets/d/" + D.folhaGoogle + "/gviz/tq?tqx=out:json&headers=1&sheet=" + encodeURIComponent(aba);
+    fetch(url).then(function (r) { return r.text(); }).then(function (t) {
+      var j = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+      cb((j.table.rows || []).map(function (r) { return (r.c || []).map(function (c) { return c ? { v: c.v, f: c.f } : null; }); }));
+    }).catch(function () { cb(null); });
+  }
+  function txt(c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : "")).trim() : ""; }
+  function num(c) { if (!c || c.v == null || c.v === "") return 0; var n = typeof c.v === "number" ? c.v : parseFloat(String(c.v).replace(/[^\d,.-]/g, "").replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; }
+  function kz(n) { return Math.round(n).toLocaleString("pt-PT").replace(/ /g, " ") + " Kz"; }
+
+  if ($("t-tabela")) lerFolha("Tesouraria", function (rows) {
+    var est = $("t-estado");
+    if (rows === null) { est.textContent = "Não foi possível carregar o relatório agora. Tente mais tarde."; return; }
+    rows = rows.filter(function (r) { return txt(r[0]); });
+    if (!rows.length) { est.textContent = "A Tesouraria ainda não publicou o primeiro relatório."; return; }
+    var tb = $("t-tabela").querySelector("tbody"), E = 0, Sd = 0;
+    rows.forEach(function (r) {
+      var e = num(r[1]), s = num(r[2]); E += e; Sd += s;
+      var tr = el("tr"); tr.innerHTML = "<td>" + esc(txt(r[0])) + "</td><td>" + kz(e) + "</td><td>" + kz(s) + "</td><td>" + kz(e - s) + "</td><td>" + esc(txt(r[3])) + "</td>";
+      tb.appendChild(tr);
+    });
+    $("t-entradas").textContent = kz(E); $("t-saidas").textContent = kz(Sd); $("t-saldo").textContent = kz(E - Sd);
+    $("t-tabela").hidden = false; est.textContent = "Valores publicados pela Tesouraria, mês a mês.";
+  });
+
+  if ($("s-lista")) lerFolha("Secretaria", function (rows) {
+    var est = $("s-estado"), box = $("s-lista");
+    if (rows === null) { est.textContent = "Não foi possível carregar as publicações agora. Tente mais tarde."; return; }
+    rows = rows.filter(function (r) { return txt(r[2]); }).reverse();
+    if (!rows.length) { est.textContent = "Ainda não há publicações da Secretaria."; return; }
+    est.textContent = "";
+    rows.forEach(function (r) {
+      var link = txt(r[4]), a = el("article", { "class": "cartao pub" });
+      a.innerHTML = '<span class="mini">' + esc(txt(r[1]) || "Publicação") + (txt(r[0]) ? " · " + esc(txt(r[0])) : "") + '</span><h3>' + esc(txt(r[2])) + '</h3>' +
+        (txt(r[3]) ? '<p>' + esc(txt(r[3])) + '</p>' : '') + (/^https?:\/\//.test(link) ? '<a class="btn sec peq" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir documento</a>' : '');
+      box.appendChild(a);
+    });
+  });
+
+
+  if ($("n-tabela")) {
+    var nFeito = 0, nTem = false;
+    function nFim(ok) { nFeito++; if (ok) nTem = true; if (nFeito === 2) $("n-estado").textContent = nTem ? "" : "A Secretaria ainda não publicou dados."; }
+    lerFolha("Membros registados", function (rows) {
+      rows = (rows || []).filter(function (r) { return txt(r[0]); });
+      if (!rows.length) { nFim(false); return; }
+      var r = rows[rows.length - 1];
+      $("n-jov").textContent = num(r[1]); $("n-ado").textContent = num(r[2]); $("n-cri").textContent = num(r[3]);
+      $("n-registo").hidden = false; nFim(true);
+    });
+    lerFolha("Presenças", function (rows) {
+      rows = (rows || []).filter(function (r) { return txt(r[0]); });
+      if (!rows.length) { nFim(false); return; }
+      var tb = $("n-tabela").querySelector("tbody");
+      rows.slice(-12).reverse().forEach(function (r) {
+        var a = num(r[2]), b = num(r[3]), c = num(r[4]), tr = el("tr");
+        tr.innerHTML = "<td>" + esc(txt(r[0])) + "</td><td>" + esc(txt(r[1])) + "</td><td>" + (a || "—") + "</td><td>" + (b || "—") + "</td><td>" + (c || "—") + "</td><td><strong>" + (a + b + c) + "</strong></td>";
+        tb.appendChild(tr);
+      });
+      $("n-tabela").hidden = false; nFim(true);
+    });
+  }
+
   mostrar();
 })();

@@ -20,12 +20,12 @@ img{max-width:100%;display:block}
 .marca b{display:block;font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:.04em}
 .marca span{display:block;font-size:12.5px;color:#cfe3d7}
 .marca:hover{color:#fff}
-nav.abas{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px}
-nav.abas a{color:#e4efe8;text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 8px;border-radius:8px;white-space:nowrap}
+nav.abas{margin-left:auto;display:flex;flex-wrap:nowrap;gap:0}
+nav.abas a{color:#e4efe8;text-decoration:none;font-size:13px;font-weight:600;padding:9px 7px;border-radius:8px;white-space:nowrap}
 nav.abas a:hover{background:rgba(255,255,255,.08);color:#fff}
 nav.abas a[aria-current="page"]{background:#fff;color:var(--verde-escuro)}
 .menu-btn{display:none;margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:9px 14px;font:600 14px Inter,sans-serif;min-height:44px;cursor:pointer}
-@media (max-width:1180px){
+@media (max-width:1360px){
   .menu-btn{display:block}
   nav.abas{display:none;position:absolute;left:0;right:0;top:100%;background:var(--verde-escuro);flex-direction:column;padding:8px 16px 16px;border-bottom:4px solid var(--vermelho)}
   nav.abas.aberto{display:flex}
@@ -180,3 +180,36 @@ footer.rodape a{color:#fff}
 .pontos button{width:11px;height:11px;padding:0;border-radius:999px;border:0;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s,background .25s}
 .pontos button[aria-current="true"]{width:30px;background:#fff}
 @media (max-width:760px){.carrossel .slide-h{padding:44px 24px 74px}.hero-estudo{background:linear-gradient(90deg,rgba(5,5,5,.92),rgba(5,5,5,.7)),url(../assets/mais-perto-ovelha.jpg) right center/cover no-repeat,#050505}.hero-chamadas{background:linear-gradient(90deg,rgba(6,38,44,.96) 0%,rgba(6,38,44,.85) 100%),url(../assets/hero.jpg) center/cover}.seta-h{display:none}}
+
+/* Ecrãs estreitos */
+.filtros label{min-width:0;max-width:100%}
+.filtros select{max-width:100%;width:100%}
+@media (max-width:480px){
+  .topo .wrap{gap:10px}
+  .marca{flex-shrink:1;min-width:0}
+  .marca span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .marca b{font-size:13.5px}
+  .marca span{font-size:11.5px}
+  .menu-btn{padding:9px 12px;flex-shrink:0}
+  .filtros label{flex:1 1 100%}
+  .filtros input,.filtros select{min-width:0;width:100%}
+}
+
+/* Calendário */
+.calendario{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;max-width:820px}
+.cal-item{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--linha);border-left:0;border-radius:var(--raio);padding:18px 20px;position:relative}
+.cal-item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--verde)}
+.cal-item.por-confirmar::before{background:#c9c9c0}
+.cal-quando{font-weight:700;color:var(--verde-escuro);font-size:15px}
+.cal-item.por-confirmar .cal-quando{color:#7a7a70}
+.cal-item h3{margin:0;font-size:17px}
+.cal-item p{margin:6px 0 0;color:var(--texto-2);font-size:15px}
+.cal-item .cal-valor{color:var(--vermelho);font-weight:600}
+@media (max-width:560px){.cal-item{grid-template-columns:1fr;gap:6px}}
+/* Secretaria */
+.pessoa-linha{display:flex;align-items:center;gap:16px}
+.pessoa-linha img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.pessoa-linha h3{margin:4px 0 0}
+.publicacoes{display:grid;gap:14px;max-width:820px}
+.pub h3{margin:6px 0 0}
+.estado-folha{color:var(--texto-2)}

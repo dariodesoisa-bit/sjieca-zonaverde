@@ -6,6 +6,15 @@ window.SJ = {
   /* E-mail da Direcção que recebe as mensagens do separador "Fale connosco".
      Enquanto estiver vazio, as mensagens seguem pelo WhatsApp. */
   emailDireccao: "",
+  /* Folha Google onde a Tesouraria e a Secretaria escrevem. O site lê as abas "Tesouraria" e "Secretaria". */
+  folhaGoogle: "1lj6jw1pFJ4a6HcaPS7ODB9pSRwVtMMFQrHUqp5naWXk",
+  calendario: [
+    { quando: "6 de Fevereiro", nome: "Juntos Somos Juventude", detalhe: "Piquenique no Quintal da Avó, de comunhão entre jovens e adolescentes, com o teatro \"Super União\".", valor: "Jovens 3.000 Kz · Adolescentes 1.500 Kz" },
+    { quando: "Abril", nome: "Palestra com jovens e adolescentes", detalhe: "Tema e dia a anunciar.", valor: "" },
+    { quando: "Maio", nome: "Tarde de cinema", detalhe: "Dia a anunciar.", valor: "" },
+    { quando: "4 de Junho", nome: "Dia da Criança: Volta ao passado bíblico", detalhe: "Festa temática com as crianças.", valor: "" },
+    { quando: "16 a 19 de Setembro", nome: "Acampamento do 14.º aniversário da juventude", detalhe: "Para ir preparando: as contribuições começam em Janeiro.", valor: "" }
+  ],
   whatsapp: "244972661835",
 
   /* GALERIA: uma linha por foto. Para juntar fotos novas, copie-as para a pasta fotos/
@@ -113,16 +122,16 @@ window.SJ = {
 
   conselheiros: ["Mana Natasha e Mano Osvaldo (casal Kapiganla)", "Diaconisa Rude"],
 
-  /* COMISSÕES: lista provisória de 20 de Novembro de 2026. */
+  /* COMISSÕES: aprovadas na reunião da Direcção de Novembro de 2026. */
   comissoes: [
-    { nome: "Evangelismo", funcao: "Estudo bíblico da juventude e evangelização.", membros: ["Juca Barbosa", "Elau Selendo (vice)", "Helvásio"] },
-    { nome: "Crianças e Adolescentes", funcao: "Aulas e actividades das crianças e dos adolescentes. Coordenada pelo Vice-Director.", membros: ["Lúcia", "Elau Selendo"] },
-    { nome: "Acção Social e Saúde", funcao: "Apoio a quem precisa, visitas e cuidados de saúde.", membros: ["Rebeca Banganga", "Florentina Stover"] },
-    { nome: "Comunicação e Imagem", funcao: "Flyers, redes sociais, fotografias e este site. Trabalha com a Secretaria.", membros: ["Carlota (coordenadora)", "Kely Casimeiro (vice-coordenadora)"] },
-    { nome: "Finanças e Mobilização de Recursos", funcao: "Ajuda a Tesouraria a angariar e organizar os recursos.", membros: ["Miguel"] },
-    { nome: "Projectos e Transporte", funcao: "Projectos da juventude e transporte nas saídas.", membros: ["Álvaro Hama", "Jaime Pacé"] },
-    { nome: "Confraternidade", funcao: "Convívios, aniversários e momentos de comunhão.", membros: ["Violeta", "Andressa Henrique"] },
-    { nome: "Uniforme", funcao: "T-shirts e uniformes da juventude.", membros: ["Irmã Cristina"] }
+    { nome: "Evangelismo", funcao: "Estudo bíblico, partilha de textos diários no grupo e chamadas com propósito.", membros: ["Juca", "Délvio"] },
+    { nome: "Finanças e Mobilização de Recursos", funcao: "Apoia a Tesouraria a angariar e organizar os recursos.", membros: ["Miguel", "Jaime"] },
+    { nome: "Coordenação de Crianças e Adolescentes", funcao: "Aulas e actividades das crianças e dos adolescentes, com o Vice-Director.", membros: ["Elau", "Avelina"] },
+    { nome: "Protocolo e Confraternização", funcao: "Recepção nos eventos, convívios e momentos de comunhão.", membros: ["David Silva", "Andreia"] },
+    { nome: "Comunicação e Imagem", funcao: "Flyers, redes sociais, fotografias e este site. Trabalha com a Secretaria.", membros: ["Helder", "António Cavita"] },
+    { nome: "Coros", funcao: "Louvor e ensaios dos coros da juventude.", membros: ["Silva", "Elau", "Alberto"] },
+    { nome: "Transporte", funcao: "Deslocações nas saídas e actividades fora da igreja.", membros: ["Álvaro Hama", "Eliseu João"] },
+    { nome: "Acção Social e Saúde", funcao: "Apoio a quem precisa, visitas e cuidados de saúde.", membros: ["Florentina", "Lau"] }
   ],
 
   /* ESTUDO BÍBLICO: sábados, das 14h00 às 15h00. */
