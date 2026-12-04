@@ -5,7 +5,7 @@ window.SJ = {
 
   /* E-mail da Direcção que recebe as mensagens do separador "Fale connosco".
      Enquanto estiver vazio, as mensagens seguem pelo WhatsApp. */
-  emailDireccao: "",
+  emailDireccao: "sjiecazonaverde@gmail.com",
   /* Folha Google onde a Tesouraria e a Secretaria escrevem. O site lê as abas "Tesouraria" e "Secretaria". */
   folhaGoogle: "1lj6jw1pFJ4a6HcaPS7ODB9pSRwVtMMFQrHUqp5naWXk",
   calendario: [
@@ -91,8 +91,8 @@ window.SJ = {
     { ficheiro: "aniversario-pastorado-09.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Pausa para um café na cozinha do acampamento." },
     { ficheiro: "aniversario-pastorado-10.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Brincadeira em grupo no recinto do acampamento." },
     { ficheiro: "juventude-lideranca.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "A juventude da congregação com o Pastor Catumbela, então pastor da congregação, no acampamento da juventude do pastorado." },
-    { ficheiro: "convivio.jpg", actividade: "Eleição da Direcção 2023–2026", data: "2023", resumo: "Convívio no dia da eleição da Direcção da juventude para o mandato 2023–2026." },
-    { ficheiro: "lanche-partilhado.jpg", actividade: "Eleição da Direcção 2023–2026", data: "2023", resumo: "Lanche partilhado no dia da eleição da Direcção 2023–2026." }
+    { ficheiro: "convivio.jpg", actividade: "Eleição da Direcção", data: "2023", resumo: "Convívio no dia da eleição da Direcção da juventude." },
+    { ficheiro: "lanche-partilhado.jpg", actividade: "Eleição da Direcção", data: "2023", resumo: "Lanche partilhado no dia da eleição da Direcção." }
   ],
 
 
@@ -107,10 +107,55 @@ window.SJ = {
     { actividade: "Retiro de abertura das actividades da Juventude do Pastorado", descricao: "Retiro na Ilha de Luanda que abriu o ano de actividades da juventude do Pastorado. Eclesiastes 11:9-10." },
     { actividade: "Dedicação da Direcção da juventude da Sede", descricao: "A dedicação da Direcção da juventude da Congregação Sede, dos conselheiros e das comissões de trabalho, seguida de um lanche de confraternização." },
     { actividade: "Acampamento do 10.º aniversário", descricao: "O primeiro acampamento da juventude, nos 10 anos da juventude da Zona Verde." },
-    { actividade: "Eleição da Direcção 2023–2026", descricao: "O dia da eleição da Direcção da juventude para o mandato 2023–2026." }
+    { actividade: "Eleição da Direcção", descricao: "O dia da eleição da Direcção da juventude." }
   ],
 
   /* DIRECÇÃO: para pôr a foto, copie-a para a pasta direccao/ e escreva o nome do ficheiro em "foto". */
+  /* DIRECÇÕES ANTERIORES: dados dados pelo Director em 4 de Dezembro de 2026.
+     "foto" = nome do ficheiro na pasta historial/ (deixar "" se ainda não houver). */
+  /* Fotos de quem serviu nas Direcções anteriores (pasta historial/). Chave = nome sem a alcunha. */
+  fotosLideres: {
+    "Ludiana Suquete Manuel": "ludiana-suquete-manuel.jpg",
+    "Dário Quiculo": "dario-quiculo.jpg",
+    "Hailton Cris Soares": "hailton-cris-soares.jpg",
+    "Álvaro Mussili": "alvaro-mussili.jpg",
+    "Jescom Lourenço": "jescom-lourenco.jpg",
+    "Maria Canjamba": "maria-canjamba.jpg",
+    "Ernesto Chaviala Sicuete": "ernesto-chaviala-sicuete.jpg",
+    "Eliseu João": "eliseu-joao.jpg",
+    "Henrique Nunda": "henrique-nunda.jpg",
+    "José Lussenge": "jose-lussenge.jpg",
+    "Esperança Queta": "esperanca-queta.jpg",
+    "Assone Arão Dias": "assone-arao-dias.jpg",
+    "Victorino Laurindo": "victorino-laurindo.jpg",
+    "Ilna Sicritório": "ilna-sicritorio.jpg",
+    "Orquídea Solundo": "orquidea-solundo.jpg",
+    "Laura Banganga": "laura-banganga.jpg",
+    "Jaime Paco": "jaime-paco.jpg",
+    "Ester Solundo": "ester-solundo.jpg",
+    "Lauriana Zacarias": "lauriana-zacarias.jpg",
+    "Andreia Henrique": "andreia-henrique.jpg",
+    "Marlene Edith": "marlene-edith.jpg",
+    "Álvaro Hama": "alvaro-hama.jpg",
+    "Elau Solundo": "elau-solundo.jpg"
+  },
+  direccoesAnteriores: [
+    { periodo: "2013", titulo: "Os primeiros passos", nota: "A Zona Verde ainda era ponto de pregação e a juventude ainda não tinha uma Direcção formada, só um responsável.", foto: "",
+      membros: [["Director", "Ernesto Chaviala Sicuete"]] },
+    { periodo: "2014", titulo: "A primeira Direcção", nota: "Os nomes da Tesouraria deste ano ainda estão a ser procurados.", foto: "",
+      membros: [["Director", "Ernesto Chaviala Sicuete"], ["Vice-Directora", "Verónica (Mana Verodi)"], ["Cargo por confirmar", "Ludiana Suquete Manuel (Mana Lú)"], ["Secretaria", "Orquídea Solundo"], ["Vice da Secretaria", "Hailton Cris Soares (Mano Nafi), em memória"]] },
+    { periodo: "2015", titulo: "A mesma Direcção, com mudanças", nota: "", foto: "",
+      membros: [["Director", "Ernesto Chaviala Sicuete"], ["Vice-Director", "Hailton Cris Soares (Mano Nafi), em memória"], ["Secretaria", "Ludiana Suquete Manuel (Mana Lú)"], ["Tesouraria", "Esperança Queta"]] },
+    { periodo: "2016", titulo: "Direcção de Victorino Laurindo", nota: "Os nomes da Secretaria ainda estão a ser procurados.", foto: "",
+      membros: [["Director", "Victorino Laurindo"], ["Vice-Director", "Jescom Lourenço"], ["Tesouraria", "Henrique Nunda"]] },
+    { periodo: "2019", titulo: "Direcção de Álvaro Hama", nota: "", foto: "",
+      membros: [["Director", "Álvaro Hama"], ["Vice-Director", "José Lussenge"], ["Secretaria", "Assone Arão Dias"], ["Tesouraria", "Maria Canjamba"], ["Vice da Tesouraria", "Marlene Edith"]] },
+    { periodo: "2022", titulo: "Direcção de Dário Quiculo", nota: "", foto: "",
+      membros: [["Director", "Dário Quiculo"], ["Vice-Directora", "Eliseu João"], ["Secretaria", "Laura Banganga"], ["Vice da Secretaria", "Jaime Paco"], ["Tesouraria", "Álvaro Mussili"], ["Vice da Tesouraria", "Avelina Cassinda"]] },
+    { periodo: "2024", titulo: "Direcção de Ilna Sicritório", nota: "Dedicada no culto de 25 de Fevereiro de 2024.", foto: "",
+      membros: [["Directora", "Ilna Sicritório"], ["Vice-Directora", "Lauriana Zacarias"], ["Secretaria", "Andreia Henrique"], ["Vice da Secretaria", "Elau Solundo"], ["Tesouraria", "Ester Solundo"], ["Vice da Tesouraria", "Jaime Paco"]] }
+  ],
+
   direccao: [
     { cargo: "Director", nome: "Dário Quiculo", foto: "dario-quiculo.jpg" },
     { cargo: "Vice-Director e Coordenador de Crianças e Adolescentes", nome: "Manuel Sita da Silva", foto: "manuel-sita-da-silva.jpg" },
@@ -120,7 +165,7 @@ window.SJ = {
     { cargo: "Vice-Tesoureira", nome: "Carina Rodrigues", foto: "carina-rodrigues.jpg" }
   ],
 
-  conselheiros: ["Mana Natasha e Mano Osvaldo (casal Kapiganla)", "Diaconisa Rude"],
+  conselheiros: [], /* Ainda sem conselheiros neste mandato (indicação do Director, 4 de Dezembro de 2026). */
 
   /* COMISSÕES: aprovadas na reunião da Direcção de Novembro de 2026. */
   comissoes: [
@@ -131,7 +176,8 @@ window.SJ = {
     { nome: "Comunicação e Imagem", funcao: "Flyers, redes sociais, fotografias e este site. Trabalha com a Secretaria.", membros: ["Helder", "António Cavita"] },
     { nome: "Coros", funcao: "Louvor e ensaios dos coros da juventude.", membros: ["Silva", "Elau", "Alberto"] },
     { nome: "Transporte", funcao: "Deslocações nas saídas e actividades fora da igreja.", membros: ["Álvaro Hama", "Eliseu João"] },
-    { nome: "Acção Social e Saúde", funcao: "Apoio a quem precisa, visitas e cuidados de saúde.", membros: ["Florentina", "Lau"] }
+    { nome: "Acção Social e Saúde", funcao: "Apoio a quem precisa, visitas e cuidados de saúde.", membros: ["Florentina", "Lau"] },
+    { nome: "Uniformização", funcao: "T-shirts e uniformes da juventude.", membros: ["Cristina Victoria"] }
   ],
 
   /* ESTUDO BÍBLICO: sábados, das 14h00 às 15h00. */

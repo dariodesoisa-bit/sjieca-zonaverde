@@ -14,14 +14,18 @@
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.abas a"));
   var nav = $("abas"), menu = document.querySelector(".menu-btn");
   function mostrar() {
-    var id = (location.hash || "#inicio").slice(1);
+    var id = (location.hash || "#inicio").slice(1), alvo = null;
+    if ($(id) && !$(id).classList.contains("pagina")) {
+      var pg = $(id).closest(".pagina");
+      if (pg) { alvo = $(id); id = pg.id; }
+    }
     if (!$(id) || !$(id).classList.contains("pagina")) id = "inicio";
     paginas.forEach(function (p) { p.classList.toggle("activa", p.id === id); });
     links.forEach(function (a) {
       if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     nav.classList.remove("aberto"); menu.setAttribute("aria-expanded", "false");
-    window.scrollTo(0, 0);
+    if (alvo) setTimeout(function () { alvo.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); else window.scrollTo(0, 0);
     document.title = (id === "inicio" ? "" : ($(id).getAttribute("aria-label") + " · ")) + "Sociedade de Jovens · IECA Zona Verde";
   }
   window.addEventListener("hashchange", mostrar);
@@ -126,7 +130,7 @@
     dp.appendChild(el("div", { "class": "cartao pessoa" },
       '<div class="rosto">' + rosto + '</div><span class="cargo">' + esc(p.cargo) + '</span><h3>' + esc(p.nome) + '</h3>'));
   });
-  D.conselheiros.forEach(function (c) { $("d-conselheiros").appendChild(el("li", null, esc(c))); });
+  if ($("d-conselheiros") && D.conselheiros) D.conselheiros.forEach(function (c) { $("d-conselheiros").appendChild(el("li", null, esc(c))); });
 
   /* ---------- Comissões ---------- */
   D.comissoes.forEach(function (c) {
@@ -210,7 +214,11 @@
       fetch("https://formsubmit.co/ajax/" + D.emailDireccao, {
         method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ _subject: "Site da Juventude: " + dados.assunto, Assunto: dados.assunto, Mensagem: dados.mensagem, Nome: dados.nome, Contacto: dados.contacto, _template: "table", _captcha: "false" })
-      }).then(function (r) { return r.json(); }).then(function () {
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && (j.success === false || j.success === "false")) {
+          estado.textContent = "Não foi possível enviar agora. Tenta outra vez mais tarde.";
+          return;
+        }
         estado.textContent = "Mensagem enviada. Obrigado por escreveres à Direcção.";
         form.reset();
       }).catch(function () {
@@ -329,5 +337,75 @@
     });
   }
 
-  mostrar();
+  
+/* HISTORIAL: Direcções anteriores */
+(function () {
+  var box = $("h-direccoes");
+  if (!box || !D.direccoesAnteriores) return;
+  D.direccoesAnteriores.forEach(function (m) {
+    var foto = m.foto ? '<img class="dir-foto" src="historial/' + esc(m.foto) + '" alt="Direcção de ' + esc(m.periodo) + '">' : "";
+    var lista = m.membros.map(function (x) {
+      var base = x[1].split(" (")[0].split(",")[0];
+      var f = (D.fotosLideres || {})[base];
+      var ini = base.split(" ").filter(Boolean).map(function (w) { return w[0]; }).slice(0, 2).join("");
+      var av = f ? '<img src="historial/' + esc(f) + '" alt="' + esc(base) + '">' : '<span aria-hidden="true">' + esc(ini) + '</span>';
+      return '<li><span class="dir-av">' + av + '</span><span class="dir-txt"><span class="dir-cargo">' + esc(x[0]) + '</span><span class="dir-nome">' + esc(x[1]) + '</span></span></li>';
+    }).join("");
+    var c = document.createElement("article");
+    c.className = "cartao dir-ant";
+    c.innerHTML = foto + '<span class="dir-ano">' + esc(m.periodo) + '</span><h3>' + esc(m.titulo) + '</h3><ul>' + lista + '</ul>' + (m.nota ? '<p class="dir-nota">' + esc(m.nota) + '</p>' : "");
+    box.appendChild(c);
+  });
+  box.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.tagName !== "IMG" || !t.closest(".dir-av")) return;
+    var li = t.closest("li");
+    var nome = li.querySelector(".dir-nome").textContent;
+    var cargo = li.querySelector(".dir-cargo").textContent;
+    var ov = document.createElement("div");
+    ov.className = "foto-grande";
+    ov.setAttribute("role", "dialog");
+    ov.innerHTML = '<img src="' + t.getAttribute("src") + '" alt="' + esc(nome) + '"><p>' + esc(nome) + '</p><p style="font-weight:500;font-size:14px;margin-top:4px">' + esc(cargo) + '</p>';
+    ov.addEventListener("click", function () { ov.remove(); });
+    document.addEventListener("keydown", function f(e) { if (e.key === "Escape") { ov.remove(); document.removeEventListener("keydown", f); } });
+    document.body.appendChild(ov);
+  });
+  var hoje = document.createElement("a");
+  hoje.className = "cartao dir-ant dir-hoje";
+  hoje.href = "#direccao";
+  hoje.innerHTML = '<span class="dir-ano">2026–2028</span><h3>A Direcção de hoje</h3><p class="dir-nota">Dário Quiculo e a equipa actual. Ver a Direcção com fotos &rarr;</p>';
+  box.appendChild(hoje);
+})();
+
+
+/* Onde te encaixas? */
+(function () {
+  var box = $("enc-chips"), res = $("enc-res");
+  if (!box) return;
+  var opcoes = [
+    ["Cantar e louvar", "Coros"],
+    ["Fotografia, design e redes", "Comunicação e Imagem"],
+    ["Ajudar quem precisa", "Acção Social e Saúde"],
+    ["Receber pessoas e organizar convívios", "Protocolo e Confraternização"],
+    ["Partilhar a Palavra", "Evangelismo"],
+    ["Estar com crianças e adolescentes", "Coordenação de Crianças e Adolescentes"],
+    ["Organizar deslocações", "Transporte"],
+    ["Angariar e gerir recursos", "Finanças e Mobilização de Recursos"],
+    ["Roupa e uniformes", "Uniformização"]
+  ];
+  opcoes.forEach(function (o) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = o[0]; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      box.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      var c = (D.comissoes || []).filter(function (k) { return k.nome === o[1]; })[0];
+      if (!c) return;
+      res.innerHTML = '<span class="mini">A tua comissão</span><h3>' + esc(c.nome) + '</h3><p style="margin:0 0 8px;color:var(--texto-2)">' + esc(c.funcao) + '</p><p style="margin:0 0 12px"><b>Fala com:</b> ' + esc(c.membros.join(", ")) + '</p><a class="btn peq" href="https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent("Olá, gostava de servir na comissão de " + c.nome + ".") + '" target="_blank" rel="noopener">Quero servir aqui</a>';
+    });
+    box.appendChild(b);
+  });
+})();
+
+mostrar();
 })();
