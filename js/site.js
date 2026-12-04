@@ -216,7 +216,10 @@
         body: JSON.stringify({ _subject: "Site da Juventude: " + dados.assunto, Assunto: dados.assunto, Mensagem: dados.mensagem, Nome: dados.nome, Contacto: dados.contacto, _template: "table", _captcha: "false" })
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j && (j.success === false || j.success === "false")) {
-          estado.textContent = "Não foi possível enviar agora. Tenta outra vez mais tarde.";
+          var m = String(j.message || "");
+          if (/activ/i.test(m)) estado.textContent = "O formulário ainda está à espera de activação. A Direcção tem de confirmar o e-mail do FormSubmit. Tenta outra vez depois disso.";
+          else if (/web server|html file/i.test(m)) estado.textContent = "Este formulário só funciona no site publicado, não na pré-visualização.";
+          else estado.textContent = "Não foi possível enviar agora. Tenta outra vez mais tarde." + (m ? " (" + m + ")" : "");
           return;
         }
         estado.textContent = "Mensagem enviada. Obrigado por escreveres à Direcção.";

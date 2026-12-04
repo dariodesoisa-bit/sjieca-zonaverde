@@ -20,7 +20,26 @@ window.SJ = {
   /* GALERIA: uma linha por foto. Para juntar fotos novas, copie-as para a pasta fotos/
      e acrescente aqui uma linha com o nome do ficheiro, a actividade, a data e um resumo. */
   galeria: [
+    { ficheiro: "estudo-ensaio-01.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "A juventude sentada em fila, pronta para começar." },
+    { ficheiro: "estudo-ensaio-02.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "O estudo à sombra do alpendre, com a Bíblia aberta." },
+    { ficheiro: "estudo-ensaio-03.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Momento de oração antes da partilha." },
+    { ficheiro: "estudo-ensaio-04.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Atentos à palavra, com caderno e caneta na mão." },
+    { ficheiro: "estudo-ensaio-05.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Na primeira fila do estudo." },
+    { ficheiro: "estudo-ensaio-06.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Outro ângulo da roda de estudo." },
+    { ficheiro: "estudo-ensaio-07.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Quatro irmãs atentas, com a Bíblia ao colo." },
+    { ficheiro: "estudo-ensaio-08.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Três irmãs a acompanhar o estudo." },
+    { ficheiro: "estudo-ensaio-09.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Atentas à explicação do estudo." },
+    { ficheiro: "estudo-ensaio-10.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Uma irmã atenta durante o estudo." },
+    { ficheiro: "estudo-ensaio-11.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Uma participação durante o estudo." },
+    { ficheiro: "estudo-ensaio-12.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "O espaço preparado para o encontro, com refresco para todos." },
+    { ficheiro: "estudo-ensaio-13.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Em roda, a cantar no ensaio." },
+    { ficheiro: "estudo-ensaio-14.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "Rapazes e raparigas juntos na roda do ensaio." },
+    { ficheiro: "estudo-ensaio-15.jpg", actividade: "Estudo bíblico e ensaios", data: "2023", resumo: "O ensaio em roda, de folha na mão." },
+    { ficheiro: "momentos-sede-01.jpg", actividade: "Momentos da juventude na Sede", data: "Data por confirmar", resumo: "Foto de grupo da juventude no alpendre da Sede." },
+    { ficheiro: "momentos-sede-02.jpg", actividade: "Momentos da juventude na Sede", data: "Data por confirmar", resumo: "A juventude a louvar no templo, com o violão a acompanhar." },
     { ficheiro: "drama-natal-1.jpg", actividade: "Drama de Natal", data: "Natal de 2025", resumo: "Elenco do drama de Natal com a congregação, no fim da apresentação." },
+    { ficheiro: "drama-natal-2.jpg", actividade: "Drama de Natal", data: "Natal de 2025", resumo: "Os rapazes do elenco, já vestidos com os trajes do drama." },
+    { ficheiro: "drama-natal-3.jpg", actividade: "Drama de Natal", data: "Natal de 2025", resumo: "Nos bastidores, o elenco a preparar-se para entrar em cena." },
     { ficheiro: "juventude-congregacao.jpg", actividade: "Acampamento do 10.º aniversário", data: "2023", resumo: "Primeiro acampamento da juventude, alusivo aos 10 anos da juventude da Zona Verde." },
     { ficheiro: "louvor-coro.jpg", actividade: "Concerto solidário para a ida ao Jubileu", data: "2025", resumo: "Louvor com o coro da juventude. Concerto solidário que angariou fundos para a ida da juventude ao Jubileu da Juventude da IECA, no Dondo." },
     { ficheiro: "coro-em-accao.jpg", actividade: "Concerto solidário para a ida ao Jubileu", data: "2025", resumo: "O coro em acção durante o concerto." },
@@ -80,6 +99,13 @@ window.SJ = {
     { ficheiro: "miradouro-lua-5.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Foto de grupo sentados, com as falésias e o mar ao fundo." },
     { ficheiro: "miradouro-lua-6.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Outra foto de grupo com a paisagem do miradouro." },
     { ficheiro: "miradouro-lua-7.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "A juventude de pé na moldura do Miradouro da Lua." },
+    { ficheiro: "miradouro-lua-8.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "A juventude na moldura do Miradouro da Lua, em plena brincadeira." },
+    { ficheiro: "miradouro-lua-9.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Os rapazes no varandim, com a bandeira ao fundo." },
+    { ficheiro: "miradouro-lua-10.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Um olhar para trás no varandim do miradouro." },
+    { ficheiro: "miradouro-lua-11.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Uma fotografia rápida com a vista ao fundo." },
+    { ficheiro: "miradouro-lua-12.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "A apreciar a paisagem do alto do varandim." },
+    { ficheiro: "miradouro-lua-13.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "De bandana azul, a contemplar a vista." },
+    { ficheiro: "miradouro-lua-14.jpg", actividade: "Visita ao Miradouro da Lua", data: "28 de Julho de 2024", resumo: "Dois sorrisos no varandim do miradouro." },
     { ficheiro: "aniversario-pastorado-01.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "A juventude da congregação com as polos verdes do aniversário." },
     { ficheiro: "aniversario-pastorado-02.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Mais uma foto do grupo, com as polos verdes." },
     { ficheiro: "aniversario-pastorado-03.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Quatro jovens da congregação no acampamento." },
@@ -91,6 +117,8 @@ window.SJ = {
     { ficheiro: "aniversario-pastorado-09.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Pausa para um café na cozinha do acampamento." },
     { ficheiro: "aniversario-pastorado-10.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "Brincadeira em grupo no recinto do acampamento." },
     { ficheiro: "juventude-lideranca.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "A juventude da congregação com o Pastor Catumbela, então pastor da congregação, no acampamento da juventude do pastorado." },
+    { ficheiro: "acampamento-pastorado-01.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "As jovens de polo verde com o Pastor, junto ao portão verde." },
+    { ficheiro: "acampamento-pastorado-02.jpg", actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", data: "15 a 17 de Novembro de 2024", resumo: "A juventude de polo verde, toda sorridente." },
     { ficheiro: "convivio.jpg", actividade: "Eleição da Direcção", data: "2023", resumo: "Convívio no dia da eleição da Direcção da juventude." },
     { ficheiro: "lanche-partilhado.jpg", actividade: "Eleição da Direcção", data: "2023", resumo: "Lanche partilhado no dia da eleição da Direcção." }
   ],
@@ -99,6 +127,7 @@ window.SJ = {
   /* ÁLBUNS: a ordem em que as actividades aparecem na galeria (mais recentes primeiro).
      Uma actividade nova da galeria entra aqui com o nome igual ao da coluna "actividade". */
   albuns: [
+    { actividade: "Momentos da juventude na Sede", descricao: "Fotos de grupo e louvor da juventude na Congregação Sede." },
     { actividade: "Drama de Natal", descricao: "O drama de Natal apresentado pela juventude à congregação." },
     { actividade: "Concerto solidário para a ida ao Jubileu", descricao: "Concerto que angariou fundos para a ida da juventude ao Jubileu da Juventude da IECA, no Dondo." },
     { actividade: "Acampamento do 3.º aniversário da Juventude do Pastorado", descricao: "Três dias de adoração, comunhão e aprendizagem com a juventude do Pastorado de Zona Verde." },
@@ -106,6 +135,7 @@ window.SJ = {
     { actividade: "Visita ao Miradouro da Lua", descricao: "Passeio da juventude ao Miradouro da Lua." },
     { actividade: "Retiro de abertura das actividades da Juventude do Pastorado", descricao: "Retiro na Ilha de Luanda que abriu o ano de actividades da juventude do Pastorado. Eclesiastes 11:9-10." },
     { actividade: "Dedicação da Direcção da juventude da Sede", descricao: "A dedicação da Direcção da juventude da Congregação Sede, dos conselheiros e das comissões de trabalho, seguida de um lanche de confraternização." },
+    { actividade: "Estudo bíblico e ensaios", descricao: "Sábados de estudo bíblico no alpendre da Sede, seguidos do ensaio em roda, em 2023." },
     { actividade: "Acampamento do 10.º aniversário", descricao: "O primeiro acampamento da juventude, nos 10 anos da juventude da Zona Verde." },
     { actividade: "Eleição da Direcção", descricao: "O dia da eleição da Direcção da juventude." }
   ],
