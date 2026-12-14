@@ -27,8 +27,10 @@
       <a href="#galeria">Galeria</a>
       <a href="#direccao">Direcção</a>
       <a href="#comissoes">Comissões</a>
+      <a href="#criancas">Crianças e adolescentes</a>
       <a href="#secretaria">Secretaria</a>
       <a href="#tesouraria">Tesouraria</a>
+      <a href="#cadastro">Cadastro</a>
       <a href="#contacto">Fale connosco</a>
     </nav>
   </div>
@@ -390,6 +392,43 @@
   </div>
 </section>
 
+<section class="pagina" id="criancas" aria-label="Crianças e adolescentes">
+  <div class="wrap">
+    <div class="cabecalho-pag">
+      <span class="etiqueta">Departamento</span>
+      <h1>Crianças e adolescentes</h1>
+      <p>O que se passa com os mais novos da nossa congregação: aulas, actividades, avisos e fotos, para que os pais acompanhem tudo de perto.</p>
+    </div>
+    <div class="grelha g2">
+      <div class="cartao"><span class="mini">Quem coordena</span><h3>Manuel Sita da Silva</h3><p>Vice-Director da Sociedade de Jovens, responsável pelas crianças e adolescentes.</p></div>
+      <div class="cartao"><span class="mini">Comissão de Coordenação de Crianças e Adolescentes</span><h3>Elau e Avelina</h3><p>Acompanham as aulas, os ensaios e as actividades dos mais novos.</p></div>
+    </div>
+    <div class="bloco">
+      <h2>Horários</h2>
+      <div class="grelha g2">
+        <div class="cartao"><span class="mini">Domingos · 08h00</span><h3>Aulas das crianças</h3><p>Durante o culto, na IECA Zona Verde, Congregação Sede.</p></div>
+        <div class="cartao"><span class="mini">Em Dezembro</span><h3>Ensaios do drama de Natal</h3><p>Aos sábados, depois do estudo bíblico da juventude.</p></div>
+      </div>
+    </div>
+    <div class="bloco">
+      <h2>Próximas actividades</h2>
+      <div class="grelha g2">
+        <div class="cartao"><span class="mini">Domingo, 20 de Dezembro de 2026</span><h3>Natal das crianças</h3><p>Com o drama de Natal preparado pelas crianças. A alimentação fica a cargo das mamãs; a juventude cuida da preparação do drama e da decoração da igreja.</p></div>
+        <div class="cartao"><span class="mini">4 de Junho de 2027</span><h3>Dia da Criança</h3><p>Festa temática "Volta ao passado bíblico".</p></div>
+      </div>
+    </div>
+    <div class="bloco">
+      <h2>Avisos aos pais</h2>
+      <div class="cartao"><p style="margin:0">Os avisos do departamento aparecem aqui. Para qualquer dúvida, falem com o Vice-Director ou com a comissão no fim do culto, ou escrevam-nos pelo <a href="https://wa.me/244972661835" target="_blank" rel="noopener">WhatsApp</a>.</p></div>
+    </div>
+    <div class="bloco">
+      <h2>Fotos das actividades</h2>
+      <div class="fotos" id="cri-fotos"></div>
+      <p class="estado-folha" id="cri-vazio">As fotos das actividades das crianças e adolescentes vão aparecer aqui.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pagina" id="secretaria" aria-label="Secretaria">
   <div class="wrap">
     <div class="cabecalho-pag">
@@ -425,6 +464,45 @@
 </section>
 
 <!-- FALE CONNOSCO -->
+<section class="pagina" id="cadastro" aria-label="Cadastro">
+  <div class="wrap">
+    <div class="cabecalho-pag">
+      <span class="etiqueta">Cadastro</span>
+      <h1>Regista-te na Sociedade de Jovens</h1>
+      <p>Ajuda-nos a conhecer melhor a nossa juventude. Os teus dados chegam só à Secretaria e à Direcção e não aparecem no site.</p>
+    </div>
+    <form class="mensagem" id="f-cadastro" style="max-width:720px">
+      <label>Nome completo<input type="text" name="nome" required autocomplete="name"></label>
+      <label>Data de nascimento<input type="date" name="nascimento" required></label>
+      <label>Telefone / WhatsApp<input type="tel" name="telefone" required placeholder="Ex.: 923 000 000"></label>
+      <label>Bairro onde moras<input type="text" name="bairro" required></label>
+      <label>Actualmente
+        <select name="ocupacao" required>
+          <option value="">Escolhe uma opção</option>
+          <option>Estudo</option><option>Trabalho</option><option>Estudo e trabalho</option><option>Nem estudo nem trabalho</option>
+        </select>
+      </label>
+      <label>O que estudas ou em que trabalhas <span>(opcional)</span><input type="text" name="area"></label>
+      <label>Os teus pais são membros da nossa congregação?
+        <select name="pais" required>
+          <option value="">Escolhe uma opção</option>
+          <option>Sim, os dois</option><option>Só o pai</option><option>Só a mãe</option><option>Não</option>
+        </select>
+      </label>
+      <label>Desde quando frequentas a IECA Zona Verde? <span>(opcional)</span><input type="text" name="desde" placeholder="Ex.: 2019"></label>
+      <label>Em que comissão gostarias de ajudar? <span>(opcional)</span>
+        <select name="comissao">
+          <option value="">Ainda não sei</option>
+          <option>Evangelismo</option><option>Finanças e Mobilização de Recursos</option><option>Coordenação de Crianças e Adolescentes</option><option>Protocolo e Confraternização</option><option>Comunicação e Imagem</option><option>Coros</option><option>Transporte</option><option>Acção Social e Saúde</option>
+        </select>
+      </label>
+      <label style="flex-direction:row;align-items:flex-start;gap:10px"><input type="checkbox" name="autorizo" required style="width:auto;margin-top:4px"> <span style="color:var(--texto)">Autorizo a Sociedade de Jovens a guardar estes dados para contacto e organização da juventude.</span></label>
+      <button class="btn" type="submit" style="align-self:flex-start">Enviar cadastro</button>
+      <p class="estado-envio" id="c-estado" role="status"></p>
+    </form>
+  </div>
+</section>
+
 <section class="pagina" id="contacto" aria-label="Fale connosco">
   <div class="wrap">
     <div class="cabecalho-pag">
@@ -484,5 +562,7 @@
 
 <script src="js/dados.js"></script>
 <script src="js/site.js"></script>
+<script src="js/cadastro.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
